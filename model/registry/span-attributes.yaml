@@ -45,8 +45,11 @@ groups:
           Determined at ingestion time by inspecting well-known prefixes in the trace ID.
           Traces whose ID starts with `d042` are classified as `WEB` (browser/RUM).
           Traces whose ID starts with `d0synt` (hex-encoded) are classified as `SYNTHETIC_CHECK`.
+          `SYNTHETIC_CHECK` is the Check Attempt trace of a single-request check, which today is an HTTP check.
+          Traces whose ID starts with `d0synb` (hex-encoded) are classified as `SYNTHETIC_CHECK_BROWSER`:
+          one request of a browser check run.
           All other traces receive the value `UNKNOWN`.
-        examples: ["WEB", "SYNTHETIC_CHECK", "UNKNOWN"]
+        examples: ["WEB", "SYNTHETIC_CHECK", "SYNTHETIC_CHECK_BROWSER", "UNKNOWN"]
 
       - id: dash0.trace.origin.web.session.id
         type: string
@@ -66,8 +69,8 @@ groups:
         note: |
           On server root spans of web traces, the parent span ID is removed from the span
           and stored as this attribute instead.
-          Only set when `dash0.trace.origin.type` is `WEB` and CRC32 checksum validation of
-          the trace ID passes.
+          Only set when `dash0.trace.origin.type` is `WEB` or `SYNTHETIC_CHECK_BROWSER` and CRC32
+          checksum validation of the trace ID passes.
         examples: ["df7459ddb13b0399"]
 
       - id: dash0.trace.origin.synthetic_check.check_id
@@ -86,8 +89,9 @@ groups:
         brief: >
           Attempt identifier for the synthetic check execution.
         note: |
-          Extracted from bytes 12–16 of the trace ID for synthetic-check traces.
-          Only set when `dash0.trace.origin.type` is `SYNTHETIC_CHECK`.
+          Extracted from bytes 12–16 of the trace ID for synthetic-check traces, and from
+          bytes 6–10 for browser check request traces (prefix `d0synb`).
+          Only set when `dash0.trace.origin.type` is `SYNTHETIC_CHECK` or `SYNTHETIC_CHECK_BROWSER`.
         examples: ["11112222"]
 
       - id: dash0.trace.origin.synthetic_check.follow_redirect
