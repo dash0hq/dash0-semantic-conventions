@@ -321,11 +321,11 @@ groups:
     metric_name: dash0.slo.time_slices.good.1h
     stability: development
     brief: >
-      Count of good minutes over the trailing hour of an SLO that judges minutes.
+      Count of good minutes in a rolling 1-hour window of an SLO that judges minutes.
     note: |
       Recorded every 5 minutes, only for an SLO with `Timeslices` budgeting.
-      Each sample is the sum of `dash0.slo.time_slices.status` over the hour that ends 3 minutes before the sample, so the hour holds only minutes whose status is already recorded.
-      Consecutive samples overlap by 55 minutes, so a sum of the samples over a longer window counts each minute 12 times.
+      Each sample is the sum of `dash0.slo.time_slices.status` over a 1-hour window that ends a few minutes before the sample, so the window holds only minutes whose status is already recorded.
+      The windows of consecutive samples overlap by 55 minutes, so a sum of the samples over a longer window counts each minute 12 times.
       It is the numerator of the success ratios, burn rates, and `dash0.slo.budget.remaining` for the 6h and longer windows, in place of `dash0.slo.events.good.1h`.
       Over a longer window, use it only in a ratio against `dash0.slo.time_slices.1h`, where the overlap cancels.
       The share of bad minutes in the last hour, which the **Bad minutes** chart of the SLO shows, is `1 - dash0.slo.time_slices.good.1h / dash0.slo.time_slices.1h`.
@@ -338,12 +338,12 @@ groups:
     metric_name: dash0.slo.time_slices.1h
     stability: development
     brief: >
-      Count of minutes with data over the trailing hour of an SLO that judges minutes.
+      Count of minutes with data in a rolling 1-hour window of an SLO that judges minutes.
     note: |
       Recorded every 5 minutes, only for an SLO with `Timeslices` budgeting.
-      Each sample is the number of `dash0.slo.time_slices.status` samples in the hour that ends 3 minutes before the sample, so the hour holds only minutes whose status is already recorded.
+      Each sample is the number of `dash0.slo.time_slices.status` samples in a 1-hour window that ends a few minutes before the sample, so the window holds only minutes whose status is already recorded.
       A minute without data has no status sample and is not counted.
-      Consecutive samples overlap by 55 minutes, so a sum of the samples over a longer window counts each minute 12 times.
+      The windows of consecutive samples overlap by 55 minutes, so a sum of the samples over a longer window counts each minute 12 times.
       It is the denominator of the success ratios, burn rates, and `dash0.slo.budget.remaining` for the 6h and longer windows, in place of `dash0.slo.events.1h`.
       Over a longer window, use it only in a ratio against `dash0.slo.time_slices.good.1h`, where the overlap cancels.
     instrument: gauge
