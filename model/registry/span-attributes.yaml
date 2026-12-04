@@ -45,6 +45,7 @@ groups:
           Determined at ingestion time by inspecting well-known prefixes in the trace ID.
           Traces whose ID starts with `d042` are classified as `WEB` (browser/RUM).
           Traces whose ID starts with `d0synt` (hex-encoded) are classified as `SYNTHETIC_CHECK`.
+          `SYNTHETIC_CHECK` is the Check Attempt trace of a single-request check, which today is an HTTP check.
           Traces whose ID starts with `d0synb` (hex-encoded) are classified as `SYNTHETIC_CHECK_BROWSER`:
           one request of a browser check run.
           All other traces receive the value `UNKNOWN`.
