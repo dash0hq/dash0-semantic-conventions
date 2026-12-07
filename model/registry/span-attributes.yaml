@@ -90,7 +90,7 @@ groups:
           Attempt identifier for the synthetic check execution.
         note: |
           Extracted from bytes 12–16 of the trace ID for synthetic-check traces, and from
-          bytes 6–10 for browser check request traces (prefix `d0synb`).
+          bytes 6–10 for browser check traces (prefix `d0synb`).
           Only set when `dash0.trace.origin.type` is `SYNTHETIC_CHECK` or `SYNTHETIC_CHECK_BROWSER`.
         examples: ["11112222"]
 
