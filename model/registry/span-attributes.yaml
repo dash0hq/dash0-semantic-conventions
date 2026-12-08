@@ -67,7 +67,7 @@ groups:
           Original parent span ID from the browser, typically a web event.
         note: |
           On server root spans of web traces, the parent span ID is removed from the span and stored as this attribute instead.
-          Only set when `dash0.trace.origin.type` is `WEB`, `SYNTHETIC_CHECK` or `SYNTHETIC_CHECK_BROWSER` and CRC32 checksum validation of the trace ID passes.
+          Only set when `dash0.trace.origin.type` is `WEB`, `SYNTHETIC_CHECK`, or `SYNTHETIC_CHECK_BROWSER`, and CRC32 checksum validation of the trace ID passes.
         examples: ["df7459ddb13b0399"]
 
       - id: dash0.trace.origin.synthetic_check.check_id
