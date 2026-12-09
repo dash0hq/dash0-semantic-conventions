@@ -31,7 +31,7 @@ groups:
       The SLO's overall success ratio over its compliance window.
     note: |
       Computed as good events divided by total events over the full SLO compliance window, for example 28 days.
-      For an SLO that judges minutes, it is good minutes divided by minutes with data, from `dash0.slo.time_slices.good.1h` and `dash0.slo.time_slices.1h`.
+      For an SLO with `Timeslices` budgeting, it is good minutes divided by minutes with data, from `dash0.slo.time_slices.good.1h` and `dash0.slo.time_slices.1h`.
       Range [0, 1]; `1.0` means every event in the window was good.
       This is the value that decides whether the SLO met its objective.
       Only two success ratios are recorded: this metric over the compliance window and `dash0.slo.success_ratio.7d`.
@@ -48,7 +48,7 @@ groups:
       Success ratio over the trailing 7-day window.
     note: |
       Computed as good events divided by total events over the window.
-      For an SLO that judges minutes, it is good minutes divided by minutes with data, from `dash0.slo.time_slices.good.1h` and `dash0.slo.time_slices.1h`.
+      For an SLO with `Timeslices` budgeting, it is good minutes divided by minutes with data, from `dash0.slo.time_slices.good.1h` and `dash0.slo.time_slices.1h`.
       Range [0, 1]; `1.0` means every event in the window was good.
       Only two success ratios are recorded: `dash0.slo.success_ratio` over the compliance window and this metric.
       The 5min, 30min, 1h, 2h, 6h, 1d, and 3d windows derive their ratio from `dash0.slo.burn_rate.<window>` as `1 - dash0.slo.burn_rate.<window> * (1 - dash0.slo.target)`, reading both series at the same instant.
@@ -284,10 +284,10 @@ groups:
     metric_name: dash0.slo.threshold.value
     stability: development
     brief: >
-      The value that an SLO that judges minutes checked against its limit in one minute.
+      The value that an SLO with `Timeslices` budgeting checks against its limit every minute.
     note: |
-      Recorded once a minute, only for an SLO with `Timeslices` budgeting.
-      The value is the result of the SLI query for that minute and has the unit of that query, for example seconds for a p99 latency.
+      Recorded once a minute.
+      The value is the result of the `thresholdMetric` query of the SLO for that minute and has the unit of that query, for example seconds for a p99 latency.
       When the query returns several series, the worst one is recorded, which is the highest value for the `lt` and `lte` operators and the lowest for `gt` and `gte`.
       Series whose value is `NaN` are skipped.
       A minute in which the query returns no value records no sample.
@@ -305,13 +305,13 @@ groups:
     metric_name: dash0.slo.time_slices.status
     stability: development
     brief: >
-      Whether one minute of an SLO that judges minutes was good, as `1` for good and `0` for bad.
+      Status of each minute of an SLO with `Timeslices` budgeting, `1` for a good minute and `0` for a bad one.
     note: |
-      Recorded once a minute, only for an SLO with `Timeslices` budgeting.
+      Recorded once a minute.
       The value is `1` when `dash0.slo.threshold.value` is within the limit of the SLO objective, and `0` when it is not.
       A minute without data records no sample, so it counts as neither good nor bad.
       Over a time range, `sum_over_time` of this metric counts the good minutes, `count_over_time` counts the minutes with data, and `avg_over_time` is the share of good minutes.
-      An SLO that judges minutes records this metric instead of `dash0.slo.events.good.5min` and `dash0.slo.events.5min`.
+      An SLO with `Timeslices` budgeting records this metric instead of `dash0.slo.events.good.5min` and `dash0.slo.events.5min`.
     instrument: gauge
     unit: "1"
     attributes: *slo_attrs
@@ -321,9 +321,9 @@ groups:
     metric_name: dash0.slo.time_slices.good.1h
     stability: development
     brief: >
-      Count of good minutes in a rolling 1-hour window of an SLO that judges minutes.
+      Count of good minutes in a rolling 1-hour window of an SLO with `Timeslices` budgeting.
     note: |
-      Recorded every 5 minutes, only for an SLO with `Timeslices` budgeting.
+      Recorded every 5 minutes.
       Each sample is the sum of `dash0.slo.time_slices.status` over a 1-hour window that ends a few minutes before the sample, so the window holds only minutes whose status is already recorded.
       The windows of consecutive samples overlap by 55 minutes, so a sum of the samples over a longer window counts each minute 12 times.
       It is the numerator of the success ratios, burn rates, and `dash0.slo.budget.remaining` for the 6h and longer windows, in place of `dash0.slo.events.good.1h`.
@@ -338,9 +338,9 @@ groups:
     metric_name: dash0.slo.time_slices.1h
     stability: development
     brief: >
-      Count of minutes with data in a rolling 1-hour window of an SLO that judges minutes.
+      Count of minutes with data in a rolling 1-hour window of an SLO with `Timeslices` budgeting.
     note: |
-      Recorded every 5 minutes, only for an SLO with `Timeslices` budgeting.
+      Recorded every 5 minutes.
       Each sample is the number of `dash0.slo.time_slices.status` samples in a 1-hour window that ends a few minutes before the sample, so the window holds only minutes whose status is already recorded.
       A minute without data has no status sample and is not counted.
       The windows of consecutive samples overlap by 55 minutes, so a sum of the samples over a longer window counts each minute 12 times.

@@ -39,5 +39,5 @@ This is a temporary location; the content will be merged into the [Dash0 Docs](h
 - **Alerting** (`dash0.check.*`, `dash0.issue.*`) — Check status, evaluation outcomes/values, and issue status.
 - **Dash0 Operator** (`dash0.operator.manager.*`) — Kubernetes operator worker pools, reconcile counts, errors, and timing.
 - **Spam Filters** (`dash0.spam_filters.*`) — Log records, spans, metric data points, and web events dropped by spam filters, attributed per filter.
-- **SLOs** (`dash0.slo.*`) record the target, success ratios, burn rates, and remaining error budget of each SLO, with its event counts, or with its checked value and minute counts for an SLO that judges minutes.
+- **SLOs** (`dash0.slo.*`) record the target, success ratios, burn rates, and remaining error budget of each SLO, with its event counts, or with its checked value and minute counts for an SLO with `Timeslices` budgeting.
 - **Automations** (`dash0.automations.*`) — Agent0 automation run counts and credit consumption, published into the triggering organization's own dataset.
