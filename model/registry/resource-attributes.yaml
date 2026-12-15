@@ -118,6 +118,31 @@ groups:
           The collectors managed by the Dash0 Kubernetes operator add this resource attribute to all telemetry.
         examples: ["0.135.0"]
 
+      - id: dash0.package.name
+        type: string
+        stability: development
+        brief: >
+          The name of the Dash0 system package that instrumented the process.
+        note: |
+          The Dash0 system packages for Linux, built in [dash0-packages](https://github.com/dash0hq/dash0-packages) and installed with apt or dnf, add this resource attribute to the telemetry of every process they instrument.
+          The value is the name of the DEB or RPM package, such as `dash0-java-autoinstrumentation`.
+          A value set in `OTEL_RESOURCE_ATTRIBUTES` overrides it.
+          Telemetry from processes that the Dash0 system packages did not instrument does not carry it.
+        examples: ["dash0-java-autoinstrumentation", "dash0-nodejs-autoinstrumentation", "dash0-python-autoinstrumentation"]
+
+      - id: dash0.package.version
+        type: string
+        stability: development
+        brief: >
+          The version of the Dash0 system package that instrumented the process.
+        note: |
+          The Dash0 system packages for Linux add this resource attribute together with `dash0.package.name`.
+          The value is the installed package version: the version of the bundled OpenTelemetry distribution, followed by a packaging revision.
+          For example, `0.3.0-2` is the second package built from distribution 0.3.0.
+          The value changes every time the package is upgraded.
+          A value set in `OTEL_RESOURCE_ATTRIBUTES` overrides it.
+        examples: ["0.3.0-1"]
+
       - id: dash0.integration.id
         type: string
         stability: development
