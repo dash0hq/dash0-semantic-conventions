@@ -37,3 +37,5 @@ groups:
       - ref: dash0.operator.collector_role
       - ref: dash0.operator.uid
       - ref: dash0.operator.version
+      - ref: dash0.package.name
+      - ref: dash0.package.version
