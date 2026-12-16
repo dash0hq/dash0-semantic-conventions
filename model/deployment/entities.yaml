@@ -7,7 +7,7 @@
 # associate with both the service and the deployment, any log event satisfying *either* will pass
 # validation.
 groups:
-  - id: entity.internal.dash0.deployment
+  - id: "dash0.deployment"
     type: entity
     stability: development
     name: dash0.deployment
