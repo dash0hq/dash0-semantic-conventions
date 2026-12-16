@@ -10,7 +10,7 @@ groups:
   - id: "dash0.deployment"
     type: entity
     stability: development
-    name: deployment-resource-attributes
+    name: dash0.deployment
     brief: >
       Entity describing which resource attributes are required and which recommended to be set on
       a `dash0.deployment` event.
