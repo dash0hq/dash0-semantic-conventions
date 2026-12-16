@@ -7,10 +7,10 @@
 # associate with both the service and the deployment, any log event satisfying *either* will pass
 # validation.
 groups:
-  - id: "dash0.deployment"
+  - id: entity.internal.dash0.deployment
     type: entity
     stability: development
-    name: deployment-resource-attributes
+    name: dash0.deployment
     brief: >
       Entity describing which resource attributes are required and which recommended to be set on
       a `dash0.deployment` event.

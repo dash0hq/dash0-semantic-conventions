@@ -20,6 +20,7 @@ nav:
     attributes: Attributes
     metrics: Metrics
     events: Events
+    entities: Entities
 
 common:
   - description: remove the leading top-level heading (the frontmatter title replaces it)
@@ -235,3 +236,14 @@ files:
     tags:
       - semantic-conventions
 
+  - source: entities/README.md
+    target: dash0/opentelemetry/semconvs/entities/overview.md
+    title: Entity Registry
+    description: All Dash0-defined entities, organized by namespace.
+
+  - source: entities/dash0.md
+    target: dash0/opentelemetry/semconvs/entities/dash0.md
+    title: Dash0 Entities
+    description: Entities describing the resource attributes required on Dash0 events.
+    tags:
+      - semantic-conventions

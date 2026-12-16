@@ -24,7 +24,7 @@ groups:
       * `deployment.id`
 
     entity_associations:
-      - entity.internal.dash0.deployment
+      - dash0.deployment
 
     attributes:
       - ref: deployment.status
