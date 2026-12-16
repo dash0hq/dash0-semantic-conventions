@@ -68,6 +68,10 @@ groups:
         stability: stable
         brief: >
           The parent span ID in hex-encoded format.
+        note: |
+          Empty on the backend span that a browser request called.
+          Dash0 removes that parent, which is the browser request, so that the trace has a root span, and stores it in `dash0.trace.origin.web.event.id`.
+          See `dash0.trace.origin.web.event.id` for when this happens.
         examples: ["a1b2c3d4e5f60718"]
 
   # ── Span Events ─────────────────────────────────
