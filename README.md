@@ -39,6 +39,6 @@ This is a temporary location; the content will be merged into the [Dash0 Docs](h
 - **Synthetic Checks** (`dash0.synthetic_check.*`) — Synthetic check runs and HTTP timing breakdowns (DNS, connection, SSL, request, response, total duration).
 - **Alerting** (`dash0.check.*`, `dash0.issue.*`) — Check status, last status change, evaluation outcomes/values, and issue status.
 - **Dash0 Operator** (`dash0.operator.manager.*`) — Kubernetes operator worker pools, reconcile counts, errors, and timing.
-- **Spam Filters** (`dash0.spam_filters.*`) — Log records, spans, metric data points, web events, and profile samples dropped by spam filters, attributed per filter.
+- **Spam Filters** (`dash0.spam_filters.*`) count the log records, spans, metric data points, web events, and profile samples dropped by spam filters, attributed per filter.
 - **SLOs** (`dash0.slo.*`) record the target, success ratios, burn rates, and remaining error budget of each SLO, with its event counts, or with its checked value and minute counts for an SLO with `Timeslices` budgeting.
 - **Automations** (`dash0.automations.*`) — Agent0 automation run counts and credit consumption, published into the triggering organization's own dataset.
