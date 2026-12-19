@@ -11,9 +11,9 @@ groups:
     brief: >
       Counts spans dropped by spam filters.
     note: |
-      Materialized as a real metric time series by the filter processor on the edge.
-      Each data point carries the `dash0.spam_filter.id` attribute identifying which
-      filter matched.
+      Emitted by the filter processor (`dash0filter`) in Dash0's own ingestion pipeline.
+      SignalControl Edge collectors run the same filter processor and can emit this metric too.
+      Each data point carries the `dash0.spam_filter.id` attribute identifying which filter matched.
     instrument: counter
     unit: "{span}"
     attributes:
@@ -30,9 +30,9 @@ groups:
     brief: >
       Counts log records dropped by spam filters.
     note: |
-      Materialized as a real metric time series by the filter processor on the edge.
-      Each data point carries the `dash0.spam_filter.id` attribute identifying which
-      filter matched.
+      Emitted by the filter processor (`dash0filter`) in Dash0's own ingestion pipeline.
+      SignalControl Edge collectors run the same filter processor and can emit this metric too.
+      Each data point carries the `dash0.spam_filter.id` attribute identifying which filter matched.
     instrument: counter
     unit: "{log}"
     attributes:
@@ -49,9 +49,9 @@ groups:
     brief: >
       Counts web events dropped by spam filters.
     note: |
-      Materialized as a real metric time series by the web filter processor on the edge.
-      Each data point carries the `dash0.spam_filter.id` attribute identifying which
-      filter matched.
+      Emitted by the web filter processor (`dash0webfilter`) in Dash0's own ingestion pipeline for web events.
+      SignalControl Edge collectors do not include the web filter processor, so they never emit this metric.
+      Each data point carries the `dash0.spam_filter.id` attribute identifying which filter matched.
     instrument: counter
     unit: "{web_event}"
     attributes:
@@ -68,11 +68,30 @@ groups:
     brief: >
       Counts metric data points dropped by spam filters.
     note: |
-      Materialized as a real metric time series by the filter processor on the edge.
-      Each data point carries the `dash0.spam_filter.id` attribute identifying which
-      filter matched.
+      Emitted by the filter processor (`dash0filter`) in Dash0's own ingestion pipeline.
+      SignalControl Edge collectors run the same filter processor and can emit this metric too.
+      Each data point carries the `dash0.spam_filter.id` attribute identifying which filter matched.
     instrument: counter
     unit: "{metric_data_point}"
+    attributes:
+      - ref: dash0.spam_filter.id
+        requirement_level: required
+
+  # ──────────────────────────────────────────────
+  # dash0.spam_filters.profile_samples
+  # ──────────────────────────────────────────────
+  - id: metric.dash0.spam_filters.profile_samples
+    type: metric
+    metric_name: dash0.spam_filters.profile_samples
+    stability: development
+    brief: >
+      Counts profile samples dropped by spam filters.
+    note: |
+      Emitted by the filter processor (`dash0filter`) in Dash0's own ingestion pipeline.
+      SignalControl Edge collectors run the same filter processor and can emit this metric too.
+      Each data point carries the `dash0.spam_filter.id` attribute identifying which filter matched.
+    instrument: counter
+    unit: "{sample}"
     attributes:
       - ref: dash0.spam_filter.id
         requirement_level: required
