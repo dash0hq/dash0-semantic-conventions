@@ -11,4 +11,5 @@ groups:
         stability: development
         brief: >
           Unique identifier of the spam filter that dropped the signal.
-        examples: ["my-noisy-health-checks", "drop-debug-spans"]
+          The identifier is the filter's UUID, not its name.
+        examples: ["0b6d3e5f-8c2a-4f1e-9a7d-3c5b2e1f4a6d", "7f3a9c1e-2b4d-4e6f-8a0c-1d3e5f7a9b2c"]
